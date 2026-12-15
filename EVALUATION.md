@@ -6,7 +6,7 @@ The workflow is a working hypothesis, not an empirically validated audit method.
 
 Use the skill to discover implicit FSMs, refine their contracts and deliver justified explicit implementations when requested, while evaluating the method. Deliver the FSM map and candidate decisions, behavioral-contract audit, authorized project changes and their verification, and actionable feedback on the skill. Evaluate both axes: useful state-machine reconstruction and implementation, and justified contract refinement. Finding counts and conversion counts alone do not measure quality. Preserve discovery-only or audit-only scope when that is what the user requested.
 
-Before running, record the skill version or file fingerprints as well as the target snapshot. Keep the skill unchanged during the run so findings can be attributed to that version. Capture instruction ambiguities, missing guidance, unnecessary work, tool limitations and departures from the prescribed workflow as they occur; do not reconstruct a friction-free story afterward.
+Before running, fix the evaluation question, reference cases, acceptance criteria and stopping point. Record the skill version or file fingerprints and target snapshot. Keep the skill unchanged during the run so findings can be attributed to that version. Capture instruction ambiguities, missing guidance, unnecessary work, tool limitations and departures from the prescribed workflow as they occur; do not reconstruct a friction-free story afterward.
 
 Alongside requested project work, save `evaluation.md` beside the artifacts. Include:
 
@@ -20,6 +20,8 @@ Alongside requested project work, save `evaluation.md` beside the artifacts. Inc
 If the user requested evaluation only, return the report and proposed edits. If the user also requested improving the skill, apply evidence-supported corrections after preserving the evaluated version, validate the updated skill, and record each change and its basis in `evaluation.md`. Keep cross-project applicability; do not encode incidental project details as general rules. Recheck the affected scenario and state whether it was actually rerun. Project improvement and skill improvement are distinct deliverables; complete both when requested.
 
 ## Method validation
+
+Keep the independent reference assessment and additional scenarios hidden from implementers. Compare the initial design, challenged decisions, frozen plan, delivery and independent acceptance. Track missed useful changes, unjustified retentions and unnecessary conversions against independently reviewed alternatives. Report counts with denominators for commitments delivered, unilateral omissions, first-pass acceptance, corrections accepted on recheck and observable seeded faults caught. Separate existing tests from added tests. Mark missing evidence and empty denominators explicitly. Preserve the original plan when counting scope changes. Record role separation, review cost and unresolved disagreements. A conversion count alone cannot distinguish sound restraint from missed work.
 
 To evaluate a handoff, give a fresh agent the accepted task and a clean project snapshot. Inspect the resulting code and rerun the delivered tests. In a disposable copy, break a critical transition or effect without changing the tests. Independently confirm the observable difference, then check whether a delivered test fails for that reason. Record the design that reached production code and any fault the tests missed.
 

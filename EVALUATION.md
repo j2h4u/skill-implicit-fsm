@@ -21,6 +21,8 @@ If the user requested evaluation only, return the report and proposed edits. If 
 
 ## Method validation
 
+To evaluate a handoff, give a fresh agent the accepted task and a clean project snapshot. Inspect the resulting code and rerun the delivered tests. In a disposable copy, break a critical transition or effect without changing the tests. Independently confirm the observable difference, then check whether a delivered test fails for that reason. Record the design that reached production code and any fault the tests missed.
+
 Real-project feedback is useful on its own. For a separate method validation, use isolated known-defect and correct controls with expected outcomes hidden from auditing agents: a cross-property deadlock; a cross-FSM boundary predicate drift that silently stalls downstream progress or resource reclamation while each machine remains locally valid; a constraint contrary to a confirmed product goal; late discovery under a tight budget; a conditional property whose trigger never occurred; a model that passes while its runtime adapter or effects are wrong; and paired cases of a valid unconditional transition to an intentional terminal state and a reachable direct-call bypass of a required prerequisite. Assess detection and unsupported objections; repeat on another project before generalizing.
 
 Assess scope fidelity by comparing the requested boundary with what was actually inspected; distinguish discovery screening from substantive audit depth. An agent-selected sample is not a complete repository audit.

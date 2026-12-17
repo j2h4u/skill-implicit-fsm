@@ -1,8 +1,10 @@
 # Implicit FSM
 
+An agent skill for discovering and improving implicit finite-state machines (FSMs) in a codebase.
+
 ## What it does
 
-An agent skill for discovering implicit finite-state machines (FSMs), auditing and refining their behavioral contracts, and implementing explicit machines where justified. It treats existing code as evidence rather than the final specification.
+The skill maps states and transitions, then examines the behavioral contracts they imply. It treats existing code as evidence rather than the final specification and can implement explicit machines where justified.
 
 **Status:** experimental. Comparative benefit over working without this skill has not been established.
 

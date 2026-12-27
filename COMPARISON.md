@@ -10,6 +10,10 @@ Use this branch only for coordination. Run the pinned candidates below from j2h4
 | D | eval/selective-compression | 253f164fe7d0cb3f4874ef816ca20de33b2d58b3 | 1527 |
 | E | eval/compact-anchors | f3dc0453e51c9d6e9b926e1c2405334f3eefbac2 | 1010 |
 
+## Decision under test
+
+Select one portable skill revision for reliable audits across capability levels. The three OpenAI configurations are probes. Their ordering is a working hypothesis, not an established capability ranking. Keep provider-specific guidance outside the skill. The primary unit of selection is a skill revision. Separately assess whether a low-cost model can run that revision without stronger-model intervention. Limit conclusions to tested settings and projects. Cross-provider portability remains untested.
+
 ## Full factorial audit matrix
 
 Run all 15 cells per frozen target and replicate, in the following model blocks. Begin with Luna high. No Astra runs. Do not prune candidates based on earlier blocks.
@@ -46,8 +50,11 @@ Save evaluation.md per run and a blinded comparison table with project, revision
 
 Publish a 3 × 5 table per project with completion, critical misses, recovered/eligible seam families, end-to-end obligations, unsupported findings, design quality, elapsed time and total usage across roles. Include retries and review overhead. Use measured subscription usage or actual charges when available. Label missing costs unknown. Do not convert time or raw tokens into assumed prices.
 
-Apply selection to each pair separately. Rank skills within each model and models within each skill. Compare paired changes on the same cases (especially B vs C and C vs D vs E). Show rank reversals and failures by project before pooling. A single run per cell is exploratory. Report the cheapest qualifying pair when costs are known, plus the fastest qualifying pair. If none qualifies, report that explicitly. A saved prompt token has no value if the run misses a critical dependency.
+Compare skills within each model on paired cases, especially B vs C and C vs D vs E. Show rank reversals and project-specific failures. Diagnose whether guidance changes affect the weakest observed results. Preserve first-pass outcomes even if later corrected. One run per cell is exploratory.
 
-## Selection
+## Selection of one portable revision
 
-Apply the no-loss criterion from EVALUATION.md per project. Disqualify unexplained losses of confirmed families, missed critical seams or progress failures, and incomplete required work from a passing recommendation. Compare remaining candidates on supported findings, false positives, justified decisions and verified outcomes. Prefer lower measured cost when quality is comparable. Report ties, split results or no qualifying candidate explicitly. Return evidence for the smallest corrections and rerun affected cases before claiming improvement. Do not merge or deploy.
+1. Freeze critical obligations and quality tolerances with independent references before execution. Apply the EVALUATION.md no-loss criterion to every project and model. Unexplained losses, missed critical seams or progress failures, fabricated evidence and incomplete required work prevent qualification. Infrastructure failures leave a gap requiring a rerun. Never average a failed gate away.
+2. Compare eligible revisions by their worst observed model/project performance first. Use the lowest confirmed seam recall and progress coverage, then unsupported objections and independently accepted design outcomes. Show denominators and handle empty sets explicitly. If metrics conflict, report the trade-off. Use measured cost and time across the same workloads to break quality ties. Return a single revision when supported, otherwise report a tie or no portable winner. Retain model-specific results for diagnosis only.
+3. Issue a separate low-cost delegation verdict for the selected revision. Require unassisted full audits with all internal roles on the low-cost configuration, no stronger-model hints or repairs, and blind acceptance. Confirm on a held-out previously audited project with sealed references and a fresh repeat before endorsing routine delegation. Freeze the winner before confirmation. Record first-pass failures, interventions, cost and speed relative to the same revision on the other probes. Report quality and measured savings separately. Missing confirmation means insufficient evidence. A failed critical check rules out unattended use in that tested scope.
+4. If the weak configuration fails, identify the missing instruction or execution constraint from evidence. Propose the smallest provider-neutral correction and retest on fresh cases. Do not merge or deploy.

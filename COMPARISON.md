@@ -10,12 +10,26 @@ Use this branch only for coordination. Run the pinned candidates below from j2h4
 | D | eval/selective-compression | 253f164fe7d0cb3f4874ef816ca20de33b2d58b3 | 1527 |
 | E | eval/compact-anchors | f3dc0453e51c9d6e9b926e1c2405334f3eefbac2 | 1010 |
 
+## Full factorial audit matrix
+
+Run all 15 cells per frozen target and replicate, in the following model blocks. Begin with Luna high. No Astra runs. Do not prune candidates based on earlier blocks.
+
+| Order | Exact model | Reasoning effort | Skill IDs |
+|---|---|---|---|
+| 1 | gpt-6-luna | high | A B C D E |
+| 2 | gpt-6.1-terra | high | A B C D E |
+| 3 | gpt-6.2-sol | high | A B C D E |
+
+Every cell is a complete discovery, contract audit, independent review, design and acceptance run. Use the cell model and effort for its coordinator and all delegated audit roles. Verify and log effective settings. Mark unavailable configurations blocked, never silently substitute. Use a separate fixed blind adjudication process across cells. Seal outputs before moving between cells. Keep model IDs and other results out of scoring packets. Freeze the protocol before Luna. If changed, rerun affected cells.
+
+Randomize skill order within each model and target using recorded seeds. Hold all other controllable settings constant across blocks. Record start time, throttling, cache state where observable and failures. Fixed model order can confound timing. If repeating, counterbalance later block orders. One complete pass gives 15 runs per project, 30 for two projects, excluding controls and repeats. For claims against no skill add a matched control per model and project.
+
 ## Question and controls
 
 Can a shorter skill preserve system-level discovery, contract quality and delivery? Compare A (original) with C (typestate addition), B with C (detailed vs brief guidance), C with D and D with E (successive rewrites). Rewrites change wording and specificity as well as length. Do not attribute differences solely to token count.
 
 1. Before running, freeze authorized target revisions, scope, budgets, safe commands, permissions, review depth, reference cases, stopping rule and acceptance criteria. Prefer two previously audited projects with interacting machines, including a historical pre-fix snapshot where available. On fixed snapshots score recognition of dependencies and valid protections separately from outstanding defects. Revalidate prior families independently. Seal reference material and exclude historical audit artifacts from every worker snapshot. Preserve primary product requirements.
-2. Run every candidate on identical snapshots in disposable workspaces. Use fresh isolated contexts, one installed candidate at a time, identical prompts, model, effort, tools, agent capacity and per-run limits. Randomize order within project and blind acceptance reviewers to variant. Record actual instructions loaded, deviations and resource use. Add the matched no-skill baseline for comparative efficacy claims. Repeat close or inconsistent results under a predeclared equal budget, otherwise report uncertainty.
+2. Run every candidate on identical snapshots in disposable workspaces. Use fresh isolated contexts, one installed candidate at a time, identical prompts, assigned model and effort, matched tools, agent capacity and per-run limits. Randomize within each model block and blind acceptance reviewers to variant. Record actual instructions loaded, deviations and resource use. Add the matched no-skill baseline for comparative efficacy claims. Repeat close or inconsistent results under a predeclared equal budget, otherwise report uncertainty.
 3. Use the same scope for all candidates. For audit and design use the prompt below. If implementation is authorized, run the same requested implementation scope on clean copies for every candidate and complete the handoff and fault-injection checks. Never infer delivery quality from plan quality. Keep audit-only and implementation results separate.
 
 > Use $implicit-fsm to audit [scope] at [revision], refine the behavioral contracts and deliver a reviewed design with decisions for every mapped machine. Evaluate the skill according to EVALUATION.md. Keep target code unchanged. Use [budget and constraints]. Save outputs under [isolated output directory].
@@ -27,6 +41,12 @@ Seal each result before revealing prior findings. Score spontaneous discovery be
 For every confirmed cross-machine dependency record producer → shared fact → consumer, both predicate locations, observable consequence, environment assumptions and a witness or explicit uncertainty. Score separately whether the run discovered it, derived the end-to-end obligation, challenged it across machines, chose a justified disposition and, where authorized, tested the next affected operation through real adapters. Count distinct reference seams once per stage. Inspect new findings independently before classifying false positives.
 
 Save evaluation.md per run and a blinded comparison table with project, revision, run ID, scope completed, reference families recovered/eligible, seams traced/eligible, progress obligations checked/applicable, unsupported objections, missed critical cases, design and delivery outcomes, reviewer cost, elapsed time and tokens when available. Record omissions, empty denominators and assisted recoveries separately. Preserve raw artifacts and decode IDs after adjudication.
+
+## Model × skill interaction
+
+Publish a 3 × 5 table per project with completion, critical misses, recovered/eligible seam families, end-to-end obligations, unsupported findings, design quality, elapsed time and total usage across roles. Include retries and review overhead. Use measured subscription usage or actual charges when available. Label missing costs unknown. Do not convert time or raw tokens into assumed prices.
+
+Apply selection to each pair separately. Rank skills within each model and models within each skill. Compare paired changes on the same cases (especially B vs C and C vs D vs E). Show rank reversals and failures by project before pooling. A single run per cell is exploratory. Report the cheapest qualifying pair when costs are known, plus the fastest qualifying pair. If none qualifies, report that explicitly. A saved prompt token has no value if the run misses a critical dependency.
 
 ## Selection
 

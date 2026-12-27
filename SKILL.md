@@ -28,10 +28,27 @@ For contract audits, design and implementation, follow the [independent workflow
 5. **Adjudicate properties for Rfinal.** Resolve disagreements by evidence, never votes. Keep two axes: implementation compliance and product justification. Classify properties as relevant / redundant / contrary to confirmed goals / unresolved, with reasons; list missing requirements separately. Distinguish implementation defects, formulation defects and requirement defects. A failed proof obligation need not be a reachable violation; a violation need not invalidate the requirement. Preserve counterexamples and reassess dependent claims after refinement. Distinguish observed, tested and mechanically verified claims, including model assumptions and bounds. No counterexample found is a bounded search result; confidence is not evidence. Report unresolved questions, coverage limits and proposed actions.
 
 6. **Design and challenge the plan.** Give the architect and plan critic the map, adjudicated properties and code. For each ID, compare the current representation, a concrete simplification and the smallest explicit machine. Actively seek duplicated transitions, scattered writes, redundant state and coupled lifecycles. Weigh clarity, extensibility, testability, correctness and migration cost. A demonstrated defect is optional.
+   - For ordered APIs, evaluate [typestate in the target language](#typestate-in-the-target-language). Identify which transitions the compiler or type checker can enforce and which require runtime guards.
    - Choose `CONVERT` when explicit transitions offer a clear net benefit. `SIMPLIFY` by removing or deriving state, consolidating transitions or isolating owners. Preserve coordination through one authoritative predicate or explicit handoff per boundary. Make stalls observable in unattended work.
    - For each `RETAIN`, explain the specific cost or negligible benefit of the strongest alternative. Rejecting an elaborate FSM still leaves simpler changes to consider. For `INVESTIGATE`, identify the missing fact and how to obtain it. Resolve questions answerable from available evidence now.
    - The plan critic challenges every deferral and retention and flags unnecessary conversions. Use no conversion quota.
    - **Freeze the plan before implementation.** Reconcile every mapped ID in `Rfinal.md`, rank decisions by benefit, risk and uncertainty, and record the review. Carry each selected ID into the plan or ticket with decision, current → target design, contract dependencies, a structural acceptance check and observable behavior to preserve or change. Preserve these commitments across handoffs and grouped fixes.
+
+## Typestate in the target language
+
+When callers know the current phase, prefer the simplest native API that makes illegal calls fail type checking. Model each phase as a distinct type. A transition takes its source type and returns its destination type. Expose shared operations on every applicable phase. For fallible transitions, specify which handle, if any, remains usable after failure.
+
+For example, given `Unprepared → Prepared → Enabled`, only a prepared clock can be enabled. Choose an idiom the project already supports.
+
+- **Python** — use separate classes or restrict the receiver in a generic class, e.g. `def enable(self: Clock[Prepared]) -> Clock[Enabled]`. Check annotated callers in CI with the project's type checker (e.g. [mypy](https://mypy.readthedocs.io/en/stable/more_types.html#restricted-methods-in-generic-classes) in strict mode).
+- **Go** — define distinct wrapper types with methods on the legal receivers, e.g. `func (c PreparedClock) Enable() EnabledClock`. Account for zero values.
+- **TypeScript** — use phase-specific interfaces or a discriminated union. A generic phase parameter must affect the structure for the checker to distinguish phases.
+- **Java, Kotlin, Scala, C#** — return stage-specific interfaces or classes that expose only legal next operations.
+- **Rust, Swift, Haskell, Idris 2, C++** — use state-specific types. For single-use transitions, consider consuming a non-copyable Rust or Swift value or using linear APIs in Haskell or Idris 2. C++ move syntax alone leaves the source accessible.
+
+**Check the guarantee.** Run a valid chain and a negative fixture such as `unprepared.enable()` through the actual build or type checker. Verify the intended diagnostic. Separately try enabling twice through the same prepared handle or a saved alias. If reuse is forbidden, verify consumption or enforce it at the resource owner. Check for ways to fabricate a later phase. Immutable snapshots may legitimately be reused.
+
+When state comes from storage, external events or concurrent writers, validate it at runtime and enforce guards atomically where needed. A transition table may be simpler for dynamic dispatch. Keep the model and behavioral checks below even when the compiler rejects illegal calls.
 
 ## Artifacts and independence
 

@@ -2,11 +2,11 @@
 
 This section supersedes the historical matrix below. Run only the three pinned revisions, once each, using gpt-6-luna high for every role. No other models, repeat runs, baseline campaign or automatic promotion. Keep this plan out of worker contexts.
 
-- A+ · 0f26bf7a1db895245bf1127dbecdf773a18d2bd9
+- C+ · 602efb374b457205719d66d30c2680bc63999c58
 - D+ · ed5de441482dee54a7ebfc6850178cd887189cbf
 - E+ · 6f96b385ea9e8dde8d0da2c5f2578f60cfb74330
 
-Proposed target after authorization: j2h4u/mcp-server-ozon at 9a5077479d3b722da2074fe1370b80bff1fd41e2. Use identical isolated exports without history, later tests, audit documents, other reports or access to agent lists outside the current subtree. Verify file hashes and executable bits, pinned dependency and runtime availability before starting. Use disposable synthetic data only. Freeze the independent historical reference and expected outcomes outside the worker environments. Do not disclose their number or locations.
+Authorized target: j2h4u/mcp-server-ozon at 9a5077479d3b722da2074fe1370b80bff1fd41e2. Use identical isolated exports without history, later tests, audit documents, other reports or access to agent lists outside the current subtree. Verify file hashes and executable bits, pinned dependency and runtime availability before starting. Use disposable synthetic data only. Freeze the independent historical reference and expected outcomes outside the worker environments. Do not disclose their number or locations.
 
 Run the full audit and reviewed design per pinned skill, with no implementation, artificial time limit or sampling. Follow EVALUATION.md except for comparative campaigns and repeats excluded above. Save durable checkpoints per stage. Seal results before blind grading.
 

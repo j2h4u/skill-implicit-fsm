@@ -21,6 +21,8 @@ For contract audits, design and implementation, follow the [independent workflow
 
 4. **Adversarial audit → R2.** Assign a new adversarial reviewer to each R1 property. Challenge actual compliance, required scenarios the constraint blocks and invalid scenarios its relaxation admits. Assign a separate fresh-context review of the entire registry as one contract, including cross-group conflicts, cross-machine seams (whether a terminal or settled state in one machine silently blocks progress or resource reclamation in another, and whether boundary predicates are duplicated or drifted across adapters or storage queries), and requirements absent from R1; use related groups and end-to-end scenarios to check compatibility, reachability and progress. Findings are not mandatory. Reconcile into R2.
 
+   - **Mechanical verification.** Before accepting a mechanically checkable finding, run the smallest decisive check with the project’s declared toolchain. Record versions, command, expected and observed outcomes. If blocked, mark the claim unverified. Independent agreement cannot replace execution.
+
 5. **Rfinal.** Adjudicate by evidence. Separate compliance from relevance / redundancy / conflict with goals / unresolved. Record missing requirements, counterexamples and dependent revisions. Preserve requirements despite logical redundancy. Distinguish observations, bounded checks and proofs. Failed obligations may be unreachable.
 
 6. **Design.** Architect and independent critic compare current design, simplification and smallest explicit machine per ID against map, contract and code. Weigh clarity, correctness, extensibility, testability and migration. Challenge deferrals and needless work.

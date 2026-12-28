@@ -1,4 +1,15 @@
-# Current experiment · Luna High · single pass
+# Active candidates · 2026-12-29
+
+- **E+ · primary** · 4270f7397d3752f8145fc147eaaa0a84abf75632
+- **C+ · alternate** · 44a6cdbb58aaa34f8437d1dd381499ae6cafd090
+
+Both traced all three historical Ozon failure chains. E+ also reproduced the order replacement failure at statement preparation and uses fewer instructions. D+ missed the order replacement lifecycle and leaves the shortlist. This is a working selection from single passes.
+
+Both active revisions add the same implicit persistent lifecycles cue at discovery. The Ozon results below predate that change. Its effect has not been measured. No further runs are scheduled.
+
+---
+
+# Archived experiment · Luna High · single pass
 
 This section supersedes the historical matrix below. Run only the three pinned revisions, once each, using gpt-6-luna high for every role. No other models, repeat runs, baseline campaign or automatic promotion. Keep this plan out of worker contexts.
 

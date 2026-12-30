@@ -41,6 +41,20 @@ Example request, after filling the scope and budget:
 
 > Use $implicit-fsm to discover implicit state machines in [workflow] in [repository], refine their contracts and implement justified explicit FSMs, while evaluating and improving the skill. Read EVALUATION.md in the skill directory. Bound discovery to [boundary] and deep property review to [number] initial properties, within [budget]. Trace selected properties across the product. Save both snapshots, the FSM map, R0/R1/R2/Rfinal, independent reports and journal in [directory]. After adjudication, implement justified FSM conversions and confirmed fixes, verify the affected behavior and explain retained candidates; separate unresolved requirement changes. Save evaluation.md with project outcomes and skill feedback, apply evidence-supported skill improvements, and report changes, checks and remaining work separately for the project and skill.
 
+## Luna comparison on Ozon — 2026-12-29
+
+The [archived comparison](https://github.com/j2h4u/skill-implicit-fsm/blob/63863f2909dfdd4a2e56891392a3869cb91a2acf/COMPARISON.md) records one pass per candidate on `j2h4u/mcp-server-ozon` at `9a5077479d3b722da2074fe1370b80bff1fd41e2`, using `gpt-6-luna` high for every role. The scope was audit and reviewed design, with no implementation. Word counts are `wc -w` for `SKILL.md` at the tested revisions.
+
+| Candidate and tested tag | Words | Recorded outcome |
+|---|---:|---|
+| C+ · `eval/2026-12-29/c-run` | 2271 | Traced all three historical failure chains. |
+| D+ · `eval/2026-12-29/d-run` | 1564 | Missed the order replacement lifecycle. |
+| E+ · `eval/2026-12-29/e-run` | 1047 | Traced all three historical failure chains and reproduced the order replacement failure at statement preparation. |
+
+We chose E+ for its shorter instructions and successful reproduction of the failure. C+ remained the fallback. After the trial, both `eval/2026-12-29/e-primary` and `eval/2026-12-29/c-alternate` added a reminder to inspect intermediate states written to storage. Its effect remains unmeasured. The archive also includes `eval/2026-12-29/a-verified`, which was outside this comparison.
+
+One pass per candidate on one project cannot isolate the effect of compression or predict results on other projects. There was no run without the skill.
+
 ## Evidence behind the method
 
 The invariant-mining sources below received a bounded primary-source review on 2026-11-07; newest dated source in that review was 2026-09-01. Coverage is not exhaustive through November. Selected primary sources were checked directly.
